@@ -1,7 +1,7 @@
 on:
   push:
     branches:
-      - develop
+      - gitversion
 name: auto-dev-version
 
 permissions:
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   auto-dev-version:
     if: >-
-      github.repository == 'remindmodel/remind' &&
+      github.repository == 'simonkrogmann/remind' &&
       !startsWith(github.event.head_commit.message, 'Release development version')
     runs-on: ubuntu-26.04
     steps:
